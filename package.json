@@ -1,0 +1,18 @@
+{
+  "name": "agent-context-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Replay token-budget changes against a fixed set of agent context probes.",
+  "type": "module",
+  "exports": "./src/replay.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.mjs examples/checkpoint.json baseline compact"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "3.4.0"
+  }
+}

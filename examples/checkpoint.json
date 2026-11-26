@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "id": "runbook",
+      "header": "Checkpoint protocol",
+      "items": [
+        {
+          "id": "lease",
+          "priority": 3,
+          "text": "Only the worker holding the current lease may publish a checkpoint."
+        },
+        {
+          "id": "cursor",
+          "priority": 2,
+          "text": "A backfill resumes at the last committed event ID."
+        }
+      ]
+    },
+    {
+      "id": "incident",
+      "header": "Worker restart notes",
+      "items": [
+        {
+          "id": "duplicate",
+          "priority": 5,
+          "text": "The reader observed a duplicate event after the worker restarted."
+        },
+        {
+          "id": "recovery",
+          "priority": 4,
+          "trim": "edges",
+          "text": "Recovery begins with the allocation ledger. Compare the sequence numbers across the retained partitions and reissue only the missing acknowledgements. Finish by recording the replay offset."
+        },
+        {
+          "id": "metric",
+          "priority": 0,
+          "text": "The queue watermark returned to its usual range after the second flush."
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "lease-owner",
+      "text": "holding the current lease may publish a checkpoint"
+    },
+    {
+      "id": "restart-duplicate",
+      "text": "duplicate event after the worker restarted"
+    },
+    {
+      "id": "recovery-notes",
+      "text": "Recovery begins with the allocation ledger. Compare the sequence numbers across the retained partitions and reissue only the missing acknowledgements. Finish by recording the replay offset."
+    },
+    {
+      "id": "queue-watermark",
+      "text": "The queue watermark returned to its usual range after the second flush."
+    }
+  ],
+  "policies": {
+    "baseline": {
+      "window": 170,
+      "reserve": 32,
+      "limits": {
+        "runbook": 46,
+        "incident": 90
+      }
+    },
+    "compact": {
+      "window": 90,
+      "reserve": 24,
+      "limits": {
+        "runbook": 32,
+        "incident": 38
+      }
+    }
+  }
+}
